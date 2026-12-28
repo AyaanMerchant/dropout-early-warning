@@ -247,8 +247,9 @@ def load_metrics(path):
 # Templates: documents whose numbers are filled in from metrics.json
 # --------------------------------------------------------------------------
 PLACEHOLDER = re.compile(r"\{\{\s*([^}|]+?)\s*(?:\|\s*([^}]+?)\s*)?\}\}")
+INCLUDE = re.compile(r"\{\{\s*include\s+([^}]+?)\s*\}\}")
 GENERATED_NOTE = (
-    "<!-- GENERATED FILE. Edit templates/{name} and run `python run_all.py`; "
+    "<!-- GENERATED FILE. Edit templates/{name} and run `python run_all.py --docs-only`; "
     "numbers come from reports/metrics.json. -->\n"
 )
 
@@ -263,22 +264,37 @@ def look_up(metrics, dotted_path):
     return value
 
 
-def render_template(text, metrics):
+def format_value(value, number_format):
+    """Turn one value from the metrics into the text a document shows."""
+    if number_format == "range":  # a confidence interval stored as [low, high]
+        return f"{value[0]:.3f} to {value[1]:.3f}"
+    if number_format:
+        return format(value, number_format)
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    if isinstance(value, float):
+        return f"{value:.3f}"
+    if isinstance(value, list):
+        return ", ".join(str(item) for item in value) if value else "none"
+    return str(value)
+
+
+def render_template(text, metrics, root=None):
     """Replace every {{ path }} or {{ path | format }} with the real value.
 
     A missing value raises an error instead of leaving a gap, so a document
-    can never quietly show a blank or a stale number.
+    can never quietly show a blank or a stale number. With `root` given,
+    {{ include some/file.md }} is replaced by that generated file's text.
     """
 
-    def replace(match):
-        value = look_up(metrics, match.group(1))
-        number_format = match.group(2)
-        if number_format:
-            return format(value, number_format)
-        if isinstance(value, float):
-            return f"{value:.3f}"
-        return str(value)
+    def include(match):
+        return (Path(root) / match.group(1)).read_text(encoding="utf-8").strip()
 
+    def replace(match):
+        return format_value(look_up(metrics, match.group(1)), match.group(2))
+
+    if root is not None:
+        text = INCLUDE.sub(include, text)
     return PLACEHOLDER.sub(replace, text)
 
 
@@ -287,7 +303,7 @@ def render_all_templates(metrics, output_root, templates_dir=REPO_ROOT / "templa
     written = []
     for template_path in sorted(Path(templates_dir).rglob("*.md")):
         relative = template_path.relative_to(templates_dir)
-        body = render_template(template_path.read_text(encoding="utf-8"), metrics)
+        body = render_template(template_path.read_text(encoding="utf-8"), metrics, output_root)
         note = GENERATED_NOTE.format(name=relative.as_posix())
         target = Path(output_root) / relative
         target.parent.mkdir(parents=True, exist_ok=True)

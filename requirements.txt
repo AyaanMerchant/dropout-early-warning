@@ -1,0 +1,15 @@
+# Exact versions of the packages this project imports, pinned after the first
+# successful run (Python 3.12.8). Install with: pip install -r requirements.txt
+# The same versions are recorded with every run in reports/metrics.json.
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+joblib==1.6.0
+fairlearn==0.16.0
+shap==0.54.1
+matplotlib==3.11.2
+streamlit==1.69.0
+PyYAML==6.0.5
+ucimlrepo==0.0.7
+pytest==9.2.0

@@ -1,6 +1,7 @@
 """run_all.py - one command that rebuilds everything: data -> models -> reports.
 
-    python run_all.py
+    python run_all.py              # everything (about two minutes)
+    python run_all.py --docs-only  # only re-fill the documents from metrics.json
 
 Role in the governance design: this script is the reproducibility control.
 Every figure, table and number in the repository is produced here from the
@@ -9,6 +10,8 @@ the order of decisions visible: every choice (algorithm, calibration,
 thresholds, fairness variant) is made on the validation split in stages 2-3,
 and the test split is opened once, in stage 4, after those choices are fixed.
 """
+
+import sys
 
 import numpy as np
 import pandas as pd
@@ -22,6 +25,7 @@ from src import (
     features,
     monitor,
     reporting,
+    risk,
     scoring,
     tiering,
     train,
@@ -31,6 +35,7 @@ from src.data import TARGET_NAME
 from src.fairness import BASELINE, NO_SENSITIVE, THRESHOLD_OPTIMIZER
 
 WITHOUT_FEES = "without_fee_columns"
+TEMPLATES_DIR = REPO_ROOT / "templates"
 LEAKAGE_ALARM_AUC = 0.98  # sanity check from the brief, not a target
 
 
@@ -599,13 +604,78 @@ def run_pipeline(output_root=REPO_ROOT, update_config=True):
     }
     metrics["sanity_checks"] = sanity_checks(metrics)
 
+    metrics["settings"] = settings_facts(config)
+
     write_tables(prepared, fee_variant, fee_facts, test_results, importance_tables, batches,
                  tables_dir)
     write_figures(prepared, test_results, importance_tables, batches, config, figures_dir)
-    reporting.write_metrics(metrics, reports_dir / "metrics.json")
-    written = reporting.render_all_templates(metrics, output_root)
+    written = write_documents(metrics, config, output_root)
     print(f"Wrote reports/metrics.json, tables, figures and {len(written)} document(s) from templates.")
     return metrics
+
+
+# ==========================================================================
+# Documents: governance files, README and viva notes, filled from the metrics
+# ==========================================================================
+def settings_facts(config):
+    """The project choices from config.yaml that the documents quote.
+
+    Copying them into the metrics keeps reports/metrics.json the one place
+    every number in a document comes from.
+    """
+    return {
+        "split": config["split"],
+        "rare_category_min_count": config["rare_category_min_count"],
+        "min_auc_gain_for_tree_ensemble": config["model_selection"]["min_auc_gain_for_tree_ensemble"],
+        "max_calibration_error": config["calibration"]["max_calibration_error"],
+        "bootstrap_samples": config["evaluation"]["bootstrap_samples"],
+        "confidence_level": config["evaluation"]["confidence_level"],
+        "high_min_validation_recall": config["tiering"]["high_min_validation_recall"],
+        "medium_min_validation_recall": config["tiering"]["medium_min_validation_recall"],
+        "uncertainty_band": config["tiering"]["uncertainty_band"],
+        "sensitive_columns": config["fairness"]["sensitive_columns"],
+        "age_bin_labels": config["fairness"]["age_bin_labels"],
+        "min_group_size": config["fairness"]["min_group_size"],
+        "fnr_gap_target": config["fairness"]["fnr_gap_target"],
+        "psi_bins": config["monitoring"]["n_bins"],
+        "psi_warning": config["monitoring"]["psi_warning"],
+        "psi_alert": config["monitoring"]["psi_alert"],
+        "shifted_batch": config["monitoring"]["shifted_batch"],
+        "risk_accept_max_score": config["risk_register"]["accept_max_score"],
+        "risk_sign_off_max_score": config["risk_register"]["sign_off_max_score"],
+        "advising_roles": config["roles"]["advising"],
+        "accountable_roles": config["roles"]["accountable"],
+        "may_re_enable_roles": config["roles"]["may_re_enable"],
+        "intended_use": config["intended_use"],
+        "prohibited_uses": config["prohibited_uses"],
+    }
+
+
+def write_documents(metrics, config, output_root):
+    """Score the risk register, save the metrics, then fill every template.
+
+    The order matters: the register quotes measured results, and the other
+    documents quote the register's scores.
+    """
+    written = []
+    register_source = TEMPLATES_DIR / "governance" / "risk_register.csv"
+    if register_source.exists():
+        register = risk.build_register(register_source, metrics, config)
+        metrics["risk_register"] = risk.register_facts(register)
+        risk.write_register(register, config, output_root / "governance")
+        written += ["governance/risk_register.csv", "governance/risk_register.md"]
+    reporting.write_metrics(metrics, output_root / "reports" / "metrics.json")
+    written += reporting.render_all_templates(metrics, output_root, TEMPLATES_DIR)
+    return written
+
+
+def refresh_documents():
+    """Re-fill the documents from the saved metrics, without retraining anything."""
+    config = load_config()
+    metrics = reporting.load_metrics(REPO_ROOT / "reports" / "metrics.json")
+    metrics["settings"] = settings_facts(config)
+    written = write_documents(metrics, config, REPO_ROOT)
+    print(f"Re-filled {len(written)} document(s) from reports/metrics.json.")
 
 
 def print_summary(metrics):
@@ -621,4 +691,7 @@ def print_summary(metrics):
 
 
 if __name__ == "__main__":
-    print_summary(run_pipeline())
+    if "--docs-only" in sys.argv:
+        refresh_documents()
+    else:
+        print_summary(run_pipeline())

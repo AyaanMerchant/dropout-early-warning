@@ -484,6 +484,11 @@ def page_monitoring(config, static, model_key, scores_enabled):
         _, gaps = fairness.audit(batch[TARGET_NAME], flags, groups, config)
         for line in monitor.fairness_lines(gaps, config["fairness"]["fnr_gap_target"]):
             st.markdown(line)
+        st.caption(
+            f"Share of this batch in the High tier: {flags.mean():.1%}. Read the gaps together "
+            "with this share: when drift pushes more students over the threshold, the gaps can "
+            "shrink without the model being any fairer."
+        )
     if use_shifted:
         st.image(str(REPORTS_DIR / "figures" / "psi_shifted_batch.png"))
 
@@ -512,6 +517,10 @@ def page_audit_log(config, role, connection):
     shown = log[log["event_type"].isin(event_types)]
     if roles:
         shown = shown[shown["reviewer_role"].isin(roles)]
+    # Who decided what, and why, comes first; the technical columns follow.
+    first = ["timestamp_utc", "event_type", "student_id", "reviewer_role", "decision",
+             "is_override", "reason"]
+    shown = shown[first + [column for column in shown.columns if column not in first]]
     st.dataframe(shown, hide_index=True)
     st.download_button(
         "Download these records as CSV",
@@ -538,7 +547,9 @@ def page_governance():
         st.info("No governance documents found yet.")
         return
     title = st.selectbox("Document", list(available), key="governance_document")
-    st.markdown((GOVERNANCE_DIR / available[title]).read_text(encoding="utf-8"))
+    text = (GOVERNANCE_DIR / available[title]).read_text(encoding="utf-8")
+    lines = [line for line in text.splitlines() if not line.startswith("<!--")]  # hide the generator note
+    st.markdown("\n".join(lines))
 
 
 # --------------------------------------------------------------------------

@@ -200,6 +200,14 @@ monitoring:
     share_fees_set_to_overdue: 0.30
 
 # -----------------------------------------------------------------------------
+# Risk register (governance/risk_register.md). Score = likelihood x impact,
+# each 1 to 5. Acceptance rule proposed in the brief; the student confirms it.
+# -----------------------------------------------------------------------------
+risk_register:
+  accept_max_score: 6       # a residual score at or below this is accepted
+  sign_off_max_score: 12    # above that and up to this: owner sign-off and monitoring
+
+# -----------------------------------------------------------------------------
 # Roles. The prototype has no real authentication: a reviewer picks a role.
 # -----------------------------------------------------------------------------
 roles:
