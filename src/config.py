@@ -50,4 +50,6 @@ def set_config_value(key, value, path=CONFIG_PATH):
     new_text = pattern.sub(
         lambda match: match.group("start") + new_value + match.group("end"), text
     )
-    Path(path).write_text(new_text, encoding="utf-8")
+    # Same line endings on every platform, like every file run_all.py writes,
+    # so Git does not report an unchanged file as modified (see .gitattributes).
+    Path(path).write_text(new_text, encoding="utf-8", newline="\n")

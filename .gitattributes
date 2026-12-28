@@ -1,0 +1,7 @@
+# run_all.py writes every table, document and metrics file with LF line
+# endings on every platform. Check text files out the same way. Without this,
+# Git for Windows checks them out with CRLF, and after a fresh
+# `python run_all.py` it lists every regenerated file as modified although
+# the content is identical.
+* text=auto eol=lf
+*.png binary
