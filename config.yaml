@@ -175,9 +175,16 @@ fairness:
   age_bin_labels: ["20 or younger", "21 to 25", "26 to 35", "36 or older"]
   min_group_size: 30        # smaller groups are "too small to judge" (project choice)
   fnr_gap_target: 0.10      # project target for the false negative rate gap
-  # Variants in order of increasing governance cost. The first one that meets
-  # the gap target on validation is chosen (see src/fairness.py).
-  variant_order: [baseline, no_sensitive_columns, threshold_optimizer]
+  # Variants the pipeline may deploy, in order of increasing governance cost.
+  # The first one that meets the gap target on validation is chosen; if none
+  # does, the one with the smallest worst gap (a tie goes to the earlier one).
+  deployable_variants: [baseline, no_sensitive_columns]
+  # Always evaluated and reported, never deployed automatically: the
+  # threshold optimizer needs the sensitive attribute at prediction time, sets
+  # a different threshold per group and can randomise decisions. Treating
+  # groups differently on purpose needs a human sign-off, not a script
+  # (see governance/model_card.md).
+  comparison_only_variants: [threshold_optimizer]
 
 # -----------------------------------------------------------------------------
 # Monitoring (build step 8). The bands are a common rule of thumb, not a law.
