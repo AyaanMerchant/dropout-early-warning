@@ -1382,7 +1382,7 @@
     }
   },
   "run": {
-    "git_commit": "a8f362f6fa4ccbbc383300de6ce6d96bf3de45fc",
+    "git_commit": "df6ff53af3fe529dcc98ef5e80501fd8d7db56ae",
     "model_version": "1.0.0",
     "package_versions": {
       "PyYAML": "6.0.5",
@@ -1398,7 +1398,7 @@
     },
     "python_version": "3.12.8",
     "seed": 42,
-    "timestamp_utc": "2026-12-28T14:15:29+00:00"
+    "timestamp_utc": "2026-12-28T20:34:02+00:00"
   },
   "sanity_checks": {
     "leakage_alarm_roc_auc": 0.98,

@@ -4,7 +4,7 @@
 This is a student prototype measured against governance frameworks. It is
 aligned with them as a benchmark; it is not audited and makes no claim of
 legal conformity. Every number below is filled in from `reports/metrics.json`
-by `python run_all.py` (seed 42, code at commit `a8f362f6fa4ccbbc383300de6ce6d96bf3de45fc`).
+by `python run_all.py` (seed 42, code at commit `df6ff53af3fe529dcc98ef5e80501fd8d7db56ae`).
 
 ## 1. What the model is for
 
