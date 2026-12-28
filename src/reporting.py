@@ -1,0 +1,228 @@
+# Role in the governance design: every number in the repository must be
+# traceable to a file. This module writes reports/metrics.json (the single
+# source of truth), saves figures and tables, and fills the numbers into the
+# README, the model card and the fact sheets from that one file - so no result
+# is ever typed by hand.
+
+import json
+import platform
+import re
+import subprocess
+from datetime import datetime, timezone
+from importlib import metadata
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")  # draw to files; no window needed
+import matplotlib.pyplot as plt  # noqa: E402
+
+from src.config import REPO_ROOT  # noqa: E402
+
+# IEEE two-column page: one column is 3.5 in wide, the full page 7.16 in.
+COLUMN_WIDTH_IN = 3.5
+PAGE_WIDTH_IN = 7.16
+FIGURE_DPI = 300
+
+# One fixed colour per thing, so a colour always means the same in every
+# figure. Colours are a colour-blind-checked set; line styles and labels
+# repeat the meaning for black-and-white printing.
+COLOURS = {
+    "A": "#257de0",  # blue
+    "B": "#f47230",  # orange
+    "third": "#00b894",  # aqua
+    "text": "#191919",
+    "muted": "#666666",
+    "grid": "#e7e7e7",
+    "axis": "#c2c2c2",
+    "warning": "#fbb315",
+    "alert": "#dc3c3d",
+    "ok": "#0aac23",
+}
+LINE_STYLES = {"A": "-", "B": "--"}
+
+PACKAGES_TO_RECORD = [
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "fairlearn",
+    "shap",
+    "streamlit",
+    "matplotlib",
+    "ucimlrepo",
+    "PyYAML",
+    "pytest",
+]
+
+
+# --------------------------------------------------------------------------
+# Figures
+# --------------------------------------------------------------------------
+def apply_figure_style():
+    """Set one quiet, print-friendly style for every figure."""
+    plt.rcParams.update(
+        {
+            "font.size": 8,
+            "axes.titlesize": 8,
+            "axes.labelsize": 8,
+            "xtick.labelsize": 7,
+            "ytick.labelsize": 7,
+            "legend.fontsize": 7,
+            "text.color": COLOURS["text"],
+            "axes.labelcolor": COLOURS["muted"],
+            "xtick.color": COLOURS["muted"],
+            "ytick.color": COLOURS["muted"],
+            "axes.edgecolor": COLOURS["axis"],
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "axes.grid": True,
+            "grid.color": COLOURS["grid"],
+            "grid.linewidth": 0.5,
+            "axes.axisbelow": True,
+            "lines.linewidth": 1.5,
+            "legend.frameon": False,
+            "figure.dpi": 100,
+            "savefig.dpi": FIGURE_DPI,
+            "savefig.bbox": "tight",
+        }
+    )
+
+
+def save_figure(figure, path):
+    """Save a figure as a 300 dpi PNG and close it."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=FIGURE_DPI, facecolor="white")
+    plt.close(figure)
+
+
+# --------------------------------------------------------------------------
+# Tables
+# --------------------------------------------------------------------------
+def format_cell(value, digits=3):
+    """Format one table cell: floats to a fixed number of decimals."""
+    if isinstance(value, float):
+        if value != value:  # NaN is the only value not equal to itself
+            return "n/a"
+        return f"{value:.{digits}f}"
+    return str(value)
+
+
+def frame_to_markdown(frame, digits=3):
+    """Turn a DataFrame into a Markdown table (no extra library needed)."""
+    header = "| " + " | ".join(str(column) for column in frame.columns) + " |"
+    divider = "| " + " | ".join("---" for _ in frame.columns) + " |"
+    lines = [header, divider]
+    for _, row in frame.iterrows():
+        cells = [format_cell(value, digits).replace("|", "/") for value in row.tolist()]
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def write_table(frame, folder, name, digits=3):
+    """Save a table as both CSV (for analysis) and Markdown (for reading)."""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(folder / f"{name}.csv", index=False, encoding="utf-8", lineterminator="\n")
+    markdown = frame_to_markdown(frame, digits)
+    (folder / f"{name}.md").write_text(markdown + "\n", encoding="utf-8", newline="\n")
+
+
+# --------------------------------------------------------------------------
+# metrics.json
+# --------------------------------------------------------------------------
+def git_commit_hash():
+    """Return the current Git commit hash, or 'unknown' outside a repository."""
+    try:
+        completed = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return completed.stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def environment_info(config):
+    """Record what produced the numbers: versions, seed, commit and time.
+
+    `timestamp_utc` and `git_commit` are the only two values allowed to differ
+    between two runs with the same seed (see tests/test_reproducibility.py).
+    """
+    return {
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "git_commit": git_commit_hash(),
+        "seed": config["seed"],
+        "model_version": config["model_version"],
+        "python_version": platform.python_version(),
+        "package_versions": {name: metadata.version(name) for name in PACKAGES_TO_RECORD},
+    }
+
+
+def write_metrics(metrics, path):
+    """Write the metrics dictionary as readable, sorted JSON."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(metrics, indent=2, sort_keys=True)
+    path.write_text(text + "\n", encoding="utf-8", newline="\n")
+
+
+def load_metrics(path):
+    """Read reports/metrics.json."""
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+# --------------------------------------------------------------------------
+# Templates: documents whose numbers are filled in from metrics.json
+# --------------------------------------------------------------------------
+PLACEHOLDER = re.compile(r"\{\{\s*([^}|]+?)\s*(?:\|\s*([^}]+?)\s*)?\}\}")
+GENERATED_NOTE = (
+    "<!-- GENERATED FILE. Edit templates/{name} and run `python run_all.py`; "
+    "numbers come from reports/metrics.json. -->\n"
+)
+
+
+def look_up(metrics, dotted_path):
+    """Follow a path such as 'models.B.test.roc_auc' into the metrics dict."""
+    value = metrics
+    for part in dotted_path.split("."):
+        if not isinstance(value, dict) or part not in value:
+            raise KeyError(f"Template asks for '{dotted_path}', which is not in the metrics.")
+        value = value[part]
+    return value
+
+
+def render_template(text, metrics):
+    """Replace every {{ path }} or {{ path | format }} with the real value.
+
+    A missing value raises an error instead of leaving a gap, so a document
+    can never quietly show a blank or a stale number.
+    """
+
+    def replace(match):
+        value = look_up(metrics, match.group(1))
+        number_format = match.group(2)
+        if number_format:
+            return format(value, number_format)
+        if isinstance(value, float):
+            return f"{value:.3f}"
+        return str(value)
+
+    return PLACEHOLDER.sub(replace, text)
+
+
+def render_all_templates(metrics, output_root, templates_dir=REPO_ROOT / "templates"):
+    """Fill every file under templates/ and write it to the same relative path."""
+    written = []
+    for template_path in sorted(Path(templates_dir).rglob("*.md")):
+        relative = template_path.relative_to(templates_dir)
+        body = render_template(template_path.read_text(encoding="utf-8"), metrics)
+        note = GENERATED_NOTE.format(name=relative.as_posix())
+        target = Path(output_root) / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(note + body, encoding="utf-8", newline="\n")
+        written.append(relative.as_posix())
+    return written
