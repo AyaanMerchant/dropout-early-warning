@@ -111,6 +111,7 @@ student's confirmation. `governance/risk_register.md`; `src/risk.py`
 
 | Evidence | File |
 | --- | --- |
+| Source code repository | <https://github.com/AyaanMerchant/dropout-early-warning> |
 | All numbers | `reports/metrics.json` |
 | Architecture diagram | `reports/figures/system_architecture.png` |
 | ROC and precision-recall curves | `reports/figures/roc_pr_curves.png` |
@@ -131,7 +132,6 @@ student's confirmation. `governance/risk_register.md`; `src/risk.py`
 
 - [TO BE SUPPLIED BY THE STUDENT] Group member names, roll numbers and each person's contribution.
 - [TO BE SUPPLIED BY THE STUDENT] University and department name, if it should appear anywhere.
-- [TO BE SUPPLIED BY THE STUDENT] GitHub account and repository name for the final push.
 - [TO BE SUPPLIED BY THE STUDENT] Whether the app is also hosted online or shown only on a laptop.
 - [TO BE CONFIRMED BY THE STUDENT] The proposed risk scores and acceptance thresholds.
 - [TO BE SUPPLIED BY THE STUDENT] Viva date.

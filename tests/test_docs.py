@@ -95,6 +95,17 @@ def test_owners_and_approvers_in_the_change_log_are_roles(documents, config):
 
 
 def test_open_items_are_marked_as_placeholders_not_invented(documents):
+    """Every item that is still open is a marked placeholder.
+
+    An item leaves the list when the student supplies it (the repository link
+    did), so this checks how the remaining items are marked, not how many
+    there are.
+    """
     readme = documents["README.md"]
-    assert readme.count("[TO BE SUPPLIED BY THE STUDENT]") >= 5
-    assert "[TO BE CONFIRMED BY THE STUDENT]" in readme
+    if "## Open items" not in readme:
+        return  # every item has been supplied
+    section = readme.split("## Open items")[1].split("\n## ")[0]
+    open_items = [line for line in section.splitlines() if line.startswith("- ")]
+    markers = ("- [TO BE SUPPLIED BY THE STUDENT]", "- [TO BE CONFIRMED BY THE STUDENT]")
+    for item in open_items:
+        assert item.startswith(markers), item

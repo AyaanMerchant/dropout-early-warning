@@ -4,6 +4,8 @@
 *A NIST AI RMF and EU AI Act aligned framework. Course project in AI
 Governance and Risk Management.*
 
+Repository: <https://github.com/AyaanMerchant/dropout-early-warning>
+
 A decision-support prototype. A model estimates each student's dropout risk
 and routes high-risk and uncertain cases to a human advisor, inside a
 documented governance layer: fairness audit, explanations, an override rule,
@@ -149,7 +151,6 @@ Anthropic) working from a written build brief dated 28 December 2026.
 
 - [TO BE SUPPLIED BY THE STUDENT] Group member names, roll numbers and each person's contribution.
 - [TO BE SUPPLIED BY THE STUDENT] University and department name.
-- [TO BE SUPPLIED BY THE STUDENT] GitHub account and repository name. Nothing has been pushed.
 - [TO BE SUPPLIED BY THE STUDENT] Hosted online, or shown on a laptop only.
 - [TO BE CONFIRMED BY THE STUDENT] The proposed risk scores and acceptance thresholds in `governance/risk_register.md`.
 - [TO BE SUPPLIED BY THE STUDENT] Viva date.
