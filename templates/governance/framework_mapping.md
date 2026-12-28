@@ -104,7 +104,7 @@ several of these are moving.
 | Fact | Source used | Note |
 | --- | --- | --- |
 | Four core functions of AI RMF 1.0 | NIST AI 100-1 | Version 1.0 is still the final version |
-| NIST revision in progress | Secondary reports of an initial public draft of a version 2.0 released for comment in December 2026 | Draft only; cite 1.0 |
+| NIST revision in progress, under a new name | NIST's framework page, <https://www.nist.gov/itl/ai-risk-management-framework>: the initial public draft of the first update was released on 9 December 2026 as the "Super Intelligence Risk Management Framework (SI RMF 2.0)", open for public comment until 8 February 2027 | Draft only; cite AI RMF 1.0. The draft itself was not read for this project, so say nothing about its contents |
 | Titles of Articles 9 to 15; Annex III point 3 | Text of Regulation (EU) 2024/1689 | Article level only |
 | Annex III date of 2 December 2027; Regulation (EU) 2026/1744 | National Law Review, <https://natlawreview.com/article/eu-digital-omnibus-ai-enters-force>; European Parliament legislative train, <https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai> | Secondary sources; confirm in the Official Journal before citing |
 | ISO/IEC 42001:2023 clause numbers and titles | ISO's published preview of the standard | The full standard is paid; confirm against it before citing |
