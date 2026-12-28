@@ -53,7 +53,7 @@ def test_two_runs_with_the_same_seed_write_identical_metric_values(tmp_path):
     ).read_text(encoding="utf-8")
 
 
-def test_sanity_checks_from_the_brief_hold(tmp_path):
+def test_sanity_checks_from_the_brief_hold(built_artifacts):
     metrics = reporting.load_metrics(run_all.REPO_ROOT / "reports" / "metrics.json")
     checks = metrics["sanity_checks"]
     assert checks["trained_models_beat_majority_baseline_on_validation"] is True

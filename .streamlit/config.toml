@@ -1,0 +1,9 @@
+# Streamlit settings for the prototype.
+# The app must work offline, so usage statistics are switched off.
+[browser]
+gatherUsageStats = false
+
+# Headless: Streamlit does not ask for an email on first run. Open the
+# address it prints (http://localhost:8501) in your browser.
+[server]
+headless = true

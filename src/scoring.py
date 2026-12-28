@@ -88,15 +88,22 @@ def score_cohort(cohort, bundle, background, config, codebooks, connection=None)
 
 def log_scores(connection, table, model_key, model_version):
     """Write one 'score' event per student to the audit log (skips repeats)."""
+    events = []
     for row in table.itertuples():
-        audit.record_score(
-            connection,
-            student_id=row.student_id,
-            model_key=model_key,
-            model_version=model_version,
-            input_hash=row.input_hash,
-            score=row.score,
-            tier=row.tier,
-            uncertain=row.uncertain,
-            top_reasons=row.reasons,
+        if audit.score_already_recorded(
+            connection, row.student_id, model_key, model_version, row.input_hash
+        ):
+            continue
+        events.append(
+            audit.score_event(
+                student_id=row.student_id,
+                model_key=model_key,
+                model_version=model_version,
+                input_hash=row.input_hash,
+                score=row.score,
+                tier=row.tier,
+                uncertain=row.uncertain,
+                top_reasons=row.reasons,
+            )
         )
+    audit.insert_events(connection, events)

@@ -215,6 +215,10 @@ roles:
     - Model owner
     - Data protection lead
     - System administrator
+  # Switching the model back on is a bigger decision than switching it off.
+  may_re_enable:
+    - Model owner
+    - Academic leadership
 
 # -----------------------------------------------------------------------------
 # Use statements shown in the app, the README and the model card.

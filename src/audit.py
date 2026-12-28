@@ -90,15 +90,25 @@ def is_override(tier, decision):
     return tier == "High" and decision == NO_ACTION
 
 
-def insert_event(connection, event):
-    """Append one event (a dictionary of column -> value) to the log."""
-    columns = ", ".join(event)
-    placeholders = ", ".join("?" for _ in event)
+def insert_events(connection, events):
+    """Append events (dictionaries of column -> value) in one transaction.
+
+    One transaction means all of them are written or none are, and scoring a
+    whole cohort does not wait for the disk once per student.
+    """
     with connection:  # commits on success, rolls back on error
-        connection.execute(
-            f"INSERT INTO audit_log ({columns}) VALUES ({placeholders})",
-            list(event.values()),
-        )
+        for event in events:
+            columns = ", ".join(event)
+            placeholders = ", ".join("?" for _ in event)
+            connection.execute(
+                f"INSERT INTO audit_log ({columns}) VALUES ({placeholders})",
+                list(event.values()),
+            )
+
+
+def insert_event(connection, event):
+    """Append one event to the log."""
+    insert_events(connection, [event])
 
 
 def score_already_recorded(connection, student_id, model_key, model_version, input_hash):
@@ -115,6 +125,23 @@ def score_already_recorded(connection, student_id, model_key, model_version, inp
     return row is not None
 
 
+def score_event(student_id, model_key, model_version, input_hash, score, tier, uncertain,
+                top_reasons):
+    """Build the log record for one scoring event."""
+    return {
+        "timestamp_utc": now_utc(),
+        "event_type": "score",
+        "student_id": student_id,
+        "model_key": model_key,
+        "model_version": model_version,
+        "input_hash": input_hash,
+        "score": float(score),
+        "tier": tier,
+        "uncertain": int(uncertain),
+        "top_reasons": json.dumps(top_reasons),
+    }
+
+
 def record_score(connection, student_id, model_key, model_version, input_hash, score, tier,
                  uncertain, top_reasons):
     """Log that a student was scored (once per student, model and input)."""
@@ -122,18 +149,8 @@ def record_score(connection, student_id, model_key, model_version, input_hash, s
         return False
     insert_event(
         connection,
-        {
-            "timestamp_utc": now_utc(),
-            "event_type": "score",
-            "student_id": student_id,
-            "model_key": model_key,
-            "model_version": model_version,
-            "input_hash": input_hash,
-            "score": float(score),
-            "tier": tier,
-            "uncertain": int(uncertain),
-            "top_reasons": json.dumps(top_reasons),
-        },
+        score_event(student_id, model_key, model_version, input_hash, score, tier, uncertain,
+                    top_reasons),
     )
     return True
 
