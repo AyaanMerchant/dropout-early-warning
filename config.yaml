@@ -124,7 +124,7 @@ model_selection:
   # validation ROC-AUC by more than this margin (project choice).
   min_auc_gain_for_tree_ensemble: 0.01
   logistic_regression:
-    C: 1.0
+    alpha: 1.0        # regularisation strength (scikit-learn's default)
     max_iter: 5000
   random_forest:
     n_estimators: 300
