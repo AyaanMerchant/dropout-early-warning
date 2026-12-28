@@ -1,0 +1,224 @@
+# =============================================================================
+# config.yaml - every setting that the pipeline and the app read.
+#
+# Governance role: the feature lists, the thresholds and the kill switch live
+# in one reviewable file. A change here is a visible diff, and every change to
+# a threshold, the model version or the kill switch is also written to
+# governance/change_log.md with the approver's role.
+# =============================================================================
+
+seed: 42
+model_version: "1.0.0"
+
+# Kill switch (build step 7). When false, no score is computed or shown and
+# the app tells reviewers to work manually. Any accountable role may set it.
+model_enabled: true
+
+# -----------------------------------------------------------------------------
+# Dataset: UCI "Predict Students' Dropout and Academic Success" (id 697).
+# -----------------------------------------------------------------------------
+data:
+  uci_id: 697
+  raw_dir: data/raw
+  target_column: Target
+  # Class labels are compared case-insensitively.
+  positive_label: dropout       # becomes 1
+  negative_label: graduate      # becomes 0
+  excluded_label: enrolled      # final outcome unknown, so not used
+  expected_class_counts:        # published counts, asserted in src/data.py
+    graduate: 2209
+    dropout: 1421
+    enrolled: 794
+
+split:
+  train: 0.60
+  validation: 0.20
+  test: 0.20
+
+# -----------------------------------------------------------------------------
+# Feature groups, exactly as named in the UCI metadata (note "Nacionality").
+# -----------------------------------------------------------------------------
+features:
+  demographic:
+    - Marital Status
+    - Nacionality
+    - Displaced
+    - Gender
+    - Age at enrollment
+    - International
+  socio_economic:
+    - Mother's qualification
+    - Father's qualification
+    - Mother's occupation
+    - Father's occupation
+    - Educational special needs
+    - Debtor
+    - Tuition fees up to date
+    - Scholarship holder
+  macroeconomic:
+    - Unemployment rate
+    - Inflation rate
+    - GDP
+  academic_at_enrolment:
+    - Application mode
+    - Application order
+    - Course
+    - Daytime/evening attendance
+    - Previous qualification
+    - Previous qualification (grade)
+    - Admission grade
+  semester_1:
+    - Curricular units 1st sem (credited)
+    - Curricular units 1st sem (enrolled)
+    - Curricular units 1st sem (evaluations)
+    - Curricular units 1st sem (approved)
+    - Curricular units 1st sem (grade)
+    - Curricular units 1st sem (without evaluations)
+  semester_2:
+    - Curricular units 2nd sem (credited)
+    - Curricular units 2nd sem (enrolled)
+    - Curricular units 2nd sem (evaluations)
+    - Curricular units 2nd sem (approved)
+    - Curricular units 2nd sem (grade)
+    - Curricular units 2nd sem (without evaluations)
+
+# Which groups each model may see. This timing split is a governance decision
+# (control for risk R6), not a tuning choice.
+#   A = at enrolment (earliest warning), B = after semester 1 (stronger signal).
+feature_sets:
+  A: [demographic, socio_economic, macroeconomic, academic_at_enrolment]
+  B: [demographic, socio_economic, macroeconomic, academic_at_enrolment, semester_1]
+
+# Never a model input: by semester 2 the warning is too late to be useful and
+# these columns risk leaking the outcome.
+forbidden_feature_group: semester_2
+
+# Integer columns that are category codes, not quantities.
+categorical_code_columns:
+  - Marital Status
+  - Application mode
+  - Course
+  - Previous qualification
+  - Nacionality
+  - Mother's qualification
+  - Father's qualification
+  - Mother's occupation
+  - Father's occupation
+
+# A category code seen fewer times than this in the TRAINING split is grouped
+# into "other" (project choice).
+rare_category_min_count: 20
+
+# These two columns may reflect payment status recorded after enrolment.
+# Model A is trained with and without them and both results are reported (R6).
+timing_caveat_columns:
+  - Tuition fees up to date
+  - Debtor
+
+# -----------------------------------------------------------------------------
+# Modelling. Fixed, modest settings: no hyperparameter search, so the
+# validation split is not over-used.
+# -----------------------------------------------------------------------------
+model_selection:
+  # The simpler logistic regression is kept unless the tree ensemble beats its
+  # validation ROC-AUC by more than this margin (project choice).
+  min_auc_gain_for_tree_ensemble: 0.01
+  logistic_regression:
+    C: 1.0
+    max_iter: 5000
+  random_forest:
+    n_estimators: 300
+    min_samples_leaf: 5
+
+calibration:
+  n_bins: 10
+  # Calibrate on the validation split if the validation calibration error
+  # (ECE) is above this value (project choice).
+  max_calibration_error: 0.05
+
+evaluation:
+  bootstrap_samples: 1000
+  confidence_level: 0.95
+
+# -----------------------------------------------------------------------------
+# Tiering (build step 6). The two "min recall" values are policy, set by
+# people. The four thresholds are DERIVED from the validation split and are
+# written here by run_all.py - do not edit them by hand.
+# -----------------------------------------------------------------------------
+tiering:
+  high_min_validation_recall: 0.80     # High tier must catch at least this share of dropouts
+  medium_min_validation_recall: 0.95   # Medium + High together must catch at least this share
+  uncertainty_band: 0.05               # scores this close to the High threshold are "uncertain"
+  high_threshold_A: 0.5
+  medium_threshold_A: 0.25
+  high_threshold_B: 0.5
+  medium_threshold_B: 0.25
+
+# -----------------------------------------------------------------------------
+# Fairness audit (build step 4).
+# -----------------------------------------------------------------------------
+fairness:
+  # Raw columns treated as sensitive. They are audited, and they are removed
+  # in the "no_sensitive_columns" variant.
+  sensitive_columns:
+    - Gender
+    - Age at enrollment
+    - Scholarship holder
+    - Debtor
+    - Displaced
+    - International
+    - Educational special needs
+    - Marital Status
+    - Nacionality
+  # Age is audited in bands: (lower, upper] in years.
+  age_bin_edges: [0, 20, 25, 35, 200]
+  age_bin_labels: ["20 or younger", "21 to 25", "26 to 35", "36 or older"]
+  min_group_size: 30        # smaller groups are "too small to judge" (project choice)
+  fnr_gap_target: 0.10      # project target for the false negative rate gap
+  # Variants in order of increasing governance cost. The first one that meets
+  # the gap target on validation is chosen (see src/fairness.py).
+  variant_order: [baseline, no_sensitive_columns, threshold_optimizer]
+
+# -----------------------------------------------------------------------------
+# Monitoring (build step 8). The bands are a common rule of thumb, not a law.
+# -----------------------------------------------------------------------------
+monitoring:
+  n_bins: 10
+  psi_warning: 0.10
+  psi_alert: 0.25
+  # The deliberate shift applied to make the demo batch (documented, seeded).
+  shifted_batch:
+    age_years_added: 5
+    unemployment_points_added: 3.0
+    share_fees_set_to_overdue: 0.30
+
+# -----------------------------------------------------------------------------
+# Roles. The prototype has no real authentication: a reviewer picks a role.
+# -----------------------------------------------------------------------------
+roles:
+  # Only these roles may open individual student scores and record decisions.
+  advising:
+    - Academic advisor
+    - Advising lead
+  # Any of these roles may use the kill switch.
+  accountable:
+    - Advising lead
+    - Head of student affairs
+    - Academic leadership
+    - Model owner
+    - Data protection lead
+    - System administrator
+
+# -----------------------------------------------------------------------------
+# Use statements shown in the app, the README and the model card.
+# -----------------------------------------------------------------------------
+intended_use: >-
+  Offering voluntary academic or financial support to students who may need it.
+  The model produces a risk score and a suggested tier; every action that
+  touches a student is taken by a human advisor.
+prohibited_uses:
+  - Admission decisions
+  - Scholarship or fee decisions
+  - Disciplinary action
+  - Ranking students
+  - Sharing scores with anyone outside the advising role

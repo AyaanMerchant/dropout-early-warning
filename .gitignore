@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Not in Git by design (see README): the cached dataset, trained models and
+# the runtime audit database are rebuilt or created locally.
+data/raw/
+data/audit/
+models/
+
+# Local tool settings
+.claude/
+.streamlit/
