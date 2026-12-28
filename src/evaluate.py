@@ -23,17 +23,14 @@ HEADLINE_METRICS = ["accuracy", "precision", "recall", "f1", "roc_auc", "pr_auc"
 # --------------------------------------------------------------------------
 # Metrics
 # --------------------------------------------------------------------------
-def classification_metrics(truth, scores, threshold):
-    """Return all performance metrics for scores cut at `threshold`.
+def decision_metrics(truth, flagged):
+    """Metrics that depend only on who was flagged (the High-tier decision).
 
-    A student is "flagged" when the score is at or above the threshold. The
-    four threshold metrics are written out from the confusion-matrix counts so
-    the formulas are visible. ROC-AUC, PR-AUC and the Brier score describe the
-    scores themselves and do not depend on the threshold.
+    The formulas are written out from the confusion-matrix counts so they are
+    visible: precision = TP / (TP + FP), recall = TP / (TP + FN).
     """
     truth = np.asarray(truth)
-    scores = np.asarray(scores, dtype=float)
-    flagged = scores >= threshold
+    flagged = np.asarray(flagged).astype(bool)
     is_dropout = truth == 1
 
     true_positive = int(np.sum(flagged & is_dropout))
@@ -44,14 +41,10 @@ def classification_metrics(truth, scores, threshold):
     precision = safe_divide(true_positive, true_positive + false_positive)
     recall = safe_divide(true_positive, true_positive + false_negative)
     return {
-        "threshold": float(threshold),
         "accuracy": (true_positive + true_negative) / len(truth),
         "precision": precision,
         "recall": recall,
         "f1": safe_divide(2 * precision * recall, precision + recall),
-        "roc_auc": float(roc_auc_score(truth, scores)),
-        "pr_auc": float(average_precision_score(truth, scores)),
-        "brier": float(np.mean((scores - truth) ** 2)),
         "confusion_matrix": {
             "true_negative": true_negative,
             "false_positive": false_positive,
@@ -60,6 +53,23 @@ def classification_metrics(truth, scores, threshold):
         },
         "rows": int(len(truth)),
     }
+
+
+def classification_metrics(truth, scores, threshold):
+    """Return all performance metrics for scores cut at `threshold`.
+
+    A student is "flagged" when the score is at or above the threshold.
+    ROC-AUC, PR-AUC and the Brier score describe the scores themselves and do
+    not depend on the threshold.
+    """
+    truth = np.asarray(truth)
+    scores = np.asarray(scores, dtype=float)
+    metrics = decision_metrics(truth, scores >= threshold)
+    metrics["threshold"] = float(threshold)
+    metrics["roc_auc"] = float(roc_auc_score(truth, scores))
+    metrics["pr_auc"] = float(average_precision_score(truth, scores))
+    metrics["brier"] = float(np.mean((scores - truth) ** 2))
+    return metrics
 
 
 def safe_divide(numerator, denominator):

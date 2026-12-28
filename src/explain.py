@@ -184,7 +184,8 @@ def plot_global_importance(tables, path, how_many=10):
     for axis, (model_key, table) in zip(np.atleast_1d(axes), tables.items()):
         top = table.head(how_many).iloc[::-1]  # largest at the top of the chart
         axis.barh(top["label"], top["importance"], color=COLOURS[model_key], height=0.6)
-        axis.set_xlabel(table["method"].iloc[0].capitalize())
+        method = table["method"].iloc[0]
+        axis.set_xlabel(method[0].upper() + method[1:])
         axis.set_title(f"Model {model_key}: what moves the score most", loc="left")
         axis.grid(axis="y", visible=False)
         axis.tick_params(axis="y", labelsize=6.5)

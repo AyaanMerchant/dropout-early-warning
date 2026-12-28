@@ -96,6 +96,74 @@ def save_figure(figure, path):
     plt.close(figure)
 
 
+def plot_architecture(path):
+    """Draw the system architecture: the pipeline, its controls and oversight."""
+    from matplotlib.patches import FancyBboxPatch
+
+    apply_figure_style()
+    figure, axis = plt.subplots(figsize=(PAGE_WIDTH_IN, 3.4))
+    axis.set_xlim(0, 102)
+    axis.set_ylim(0, 50)
+    axis.axis("off")
+
+    automated_fill, human_fill = "#cce3fd", "#fde3d3"
+    steps = [
+        ("Public dataset", "UCI id 697,\nno real students", automated_fill),
+        ("Data gate", "schema check,\nfixed seeded splits", automated_fill),
+        ("Models A and B", "risk score,\ncalibrated", automated_fill),
+        ("Tiering", "Low / Medium / High,\nuncertainty band", automated_fill),
+        ("Advisor review", "a person decides\nand gives a reason", human_fill),
+    ]
+    controls = [
+        "Datasheet,\ndata minimisation",
+        "Leakage tests,\nfeature lists in config",
+        "Fairness audit,\nmodel card",
+        "Reasons in plain words,\nkill switch",
+        "Override needs reason,\nappend-only audit log",
+    ]
+    width, gap, left = 17.0, 3.5, 1.0
+
+    def box(x, y, height, fill, edge):
+        axis.add_patch(
+            FancyBboxPatch((x, y), width, height, boxstyle="round,pad=0.2,rounding_size=1.2",
+                           facecolor=fill, edgecolor=edge, linewidth=0.8)
+        )
+
+    for position, (title, detail, fill) in enumerate(steps):
+        x = left + position * (width + gap)
+        box(x, 31, 13, fill, COLOURS["axis"])
+        axis.text(x + width / 2, 40.3, title, ha="center", va="center", fontsize=7.5, fontweight="bold")
+        axis.text(x + width / 2, 35.0, detail, ha="center", va="center", fontsize=6.0)
+        if position < len(steps) - 1:
+            axis.annotate("", xy=(x + width + gap - 0.3, 37.5), xytext=(x + width + 0.3, 37.5),
+                          arrowprops={"arrowstyle": "->", "color": COLOURS["muted"], "linewidth": 0.9})
+        box(x, 16, 9, "white", COLOURS["axis"])
+        axis.text(x + width / 2, 20.5, controls[position], ha="center", va="center",
+                  fontsize=6.0, color=COLOURS["muted"])
+        axis.plot([x + width / 2, x + width / 2], [25.4, 30.6], color=COLOURS["axis"],
+                  linewidth=0.8, linestyle=":")
+
+    axis.text(left, 47.5, "Automated steps (blue) end at a score and a suggested tier; "
+              "every action on a student is taken by a person (orange).", fontsize=6.8)
+    axis.text(left + width / 2 + 1.0, 27.6, "control on each step", fontsize=6.0,
+              color=COLOURS["muted"])
+
+    full_width = len(steps) * width + (len(steps) - 1) * gap
+    for y, text in (
+        (8.0, "Monitoring on every new batch: feature drift (PSI) and fairness gaps  ->  "
+              "alert  ->  incident response, kill switch"),
+        (1.0, "Governance: risk register, framework mapping (NIST AI RMF, EU AI Act, "
+              "ISO/IEC 42001), oversight policy, change log"),
+    ):
+        axis.add_patch(
+            FancyBboxPatch((left, y), full_width, 4.6, boxstyle="round,pad=0.2,rounding_size=1.2",
+                           facecolor="#f4f4f4", edgecolor=COLOURS["axis"], linewidth=0.8)
+        )
+        axis.text(left + full_width / 2, y + 2.3, text, ha="center", va="center", fontsize=6.5)
+
+    save_figure(figure, path)
+
+
 # --------------------------------------------------------------------------
 # Tables
 # --------------------------------------------------------------------------

@@ -149,10 +149,10 @@ tiering:
   high_min_validation_recall: 0.80     # High tier must catch at least this share of dropouts
   medium_min_validation_recall: 0.95   # Medium + High together must catch at least this share
   uncertainty_band: 0.05               # scores this close to the High threshold are "uncertain"
-  high_threshold_A: 0.5
-  medium_threshold_A: 0.25
-  high_threshold_B: 0.5
-  medium_threshold_B: 0.25
+  high_threshold_A: 0.2582
+  medium_threshold_A: 0.146
+  high_threshold_B: 0.5374
+  medium_threshold_B: 0.0747
 
 # -----------------------------------------------------------------------------
 # Fairness audit (build step 4).

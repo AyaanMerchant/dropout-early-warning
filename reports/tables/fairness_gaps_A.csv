@@ -1,0 +1,28 @@
+attribute,variant,fnr_gap,selection_rate_gap,groups_judged,groups_too_small
+Gender,baseline,0.2350953895071542,0.38416122622764687,2,0
+Age band,baseline,0.17452380952380953,0.46355224554276686,4,0
+Scholarship holder,baseline,0.44084161982994663,0.5406213205325605,2,0
+Debtor,baseline,0.21281623575201558,0.41048761609907125,2,0
+Displaced,baseline,0.045599151643690355,0.1634523362911809,2,0
+International,baseline,,,1,1
+Educational special needs,baseline,,,1,1
+Marital Status,baseline,0.0008368200836819939,0.15542977359246646,2,2
+Nacionality,baseline,,,1,10
+Gender,no_sensitive_columns,0.06399046104928457,0.18359352824297476,2,0
+Age band,no_sensitive_columns,0.12988095238095237,0.447190250507786,4,0
+Scholarship holder,no_sensitive_columns,0.01397895950425132,0.283609576427256,2,0
+Debtor,no_sensitive_columns,0.12607728662774537,0.3001160990712074,2,0
+Displaced,no_sensitive_columns,0.03984244811392215,0.18090082916708133,2,0
+International,no_sensitive_columns,,,1,1
+Educational special needs,no_sensitive_columns,,,1,1
+Marital Status,no_sensitive_columns,0.008487746563060367,0.2087257062712884,2,2
+Nacionality,no_sensitive_columns,,,1,10
+Gender,threshold_optimizer,0.17329093799682033,0.2893637727586067,2,0
+Age band,threshold_optimizer,0.22078501338090992,0.3629429022793952,4,0
+Scholarship holder,threshold_optimizer,0.010952586828073207,0.1897774959997585,2,0
+Debtor,threshold_optimizer,0.45593550180706144,0.6132739938080496,2,0
+Displaced,threshold_optimizer,0.07493814068575472,0.1265723932533515,2,0
+International,threshold_optimizer,,,1,1
+Educational special needs,threshold_optimizer,,,1,1
+Marital Status,threshold_optimizer,0.0504482964734011,0.11966539771588863,2,2
+Nacionality,threshold_optimizer,,,1,10

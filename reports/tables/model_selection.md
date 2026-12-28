@@ -1,0 +1,17 @@
+| model | feature_set | columns | candidate | validation_roc_auc | validation_pr_auc | chosen |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | baseline | 24 | majority_baseline | 0.500 | 0.391 | no |
+| A | baseline | 24 | logistic_regression | 0.838 | 0.821 | yes |
+| A | baseline | 24 | random_forest | 0.841 | 0.813 | no |
+| A | no_sensitive_columns | 15 | majority_baseline | 0.500 | 0.391 | no |
+| A | no_sensitive_columns | 15 | logistic_regression | 0.821 | 0.805 | yes |
+| A | no_sensitive_columns | 15 | random_forest | 0.827 | 0.802 | no |
+| B | baseline | 30 | majority_baseline | 0.500 | 0.391 | no |
+| B | baseline | 30 | logistic_regression | 0.927 | 0.924 | yes |
+| B | baseline | 30 | random_forest | 0.920 | 0.915 | no |
+| B | no_sensitive_columns | 21 | majority_baseline | 0.500 | 0.391 | no |
+| B | no_sensitive_columns | 21 | logistic_regression | 0.929 | 0.923 | yes |
+| B | no_sensitive_columns | 21 | random_forest | 0.914 | 0.901 | no |
+| A | without_fee_columns | 22 | majority_baseline | 0.500 | 0.391 | no |
+| A | without_fee_columns | 22 | logistic_regression | 0.788 | 0.710 | yes |
+| A | without_fee_columns | 22 | random_forest | 0.791 | 0.704 | no |

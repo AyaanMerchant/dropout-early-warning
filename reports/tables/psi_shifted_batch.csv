@@ -1,0 +1,31 @@
+column,psi,status
+Age at enrollment,5.578066787501705,alert
+Unemployment rate,4.090833623899324,alert
+Tuition fees up to date,0.34884825630506894,alert
+Mother's qualification,0.03206331281570893,stable
+Father's occupation,0.02995189287174376,stable
+Course,0.028322061892430417,stable
+Curricular units 1st sem (grade),0.02790167694688055,stable
+Father's qualification,0.02468420750367411,stable
+Application mode,0.02255919781378207,stable
+Mother's occupation,0.01610785036565907,stable
+Inflation rate,0.015049082882778255,stable
+Previous qualification,0.01487529501740907,stable
+GDP,0.014450220217231602,stable
+Gender,0.010239427796519915,stable
+Curricular units 1st sem (evaluations),0.008481831648377592,stable
+Curricular units 1st sem (approved),0.008127920139580375,stable
+Previous qualification (grade),0.006922739367547106,stable
+Nacionality,0.006359688245867732,stable
+Application order,0.006097958856297063,stable
+Curricular units 1st sem (enrolled),0.004695573247033943,stable
+Admission grade,0.004202010293709221,stable
+Curricular units 1st sem (credited),0.00388824105568784,stable
+Scholarship holder,0.0035173339163648274,stable
+Marital Status,0.0016796457581246265,stable
+Curricular units 1st sem (without evaluations),0.0010988645191523845,stable
+Debtor,0.0008302685461971011,stable
+International,0.0008152424367196971,stable
+Daytime/evening attendance,0.000411036303316101,stable
+Displaced,0.0001436114696976614,stable
+Educational special needs,2.1571960512011627e-05,stable

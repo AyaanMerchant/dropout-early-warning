@@ -22,10 +22,10 @@ SHARE_FLOOR = 1e-4  # a bin with no rows would make the formula divide by zero
 # Bins fixed from the training data
 # --------------------------------------------------------------------------
 def is_treated_as_categories(column, train_values, config):
-    """Category codes and columns with few distinct values get one bin per value."""
+    """Category codes and yes/no columns get one bin per value; the rest are numeric."""
     if column in config["categorical_code_columns"]:
         return True
-    return train_values.nunique() <= config["monitoring"]["n_bins"]
+    return train_values.nunique() <= 2
 
 
 def build_reference(train, columns, config):
@@ -206,30 +206,42 @@ def write_monitoring_report(path, batches, config):
 
 
 def plot_psi(table, config, path, how_many=12):
-    """Bar chart of the largest PSI values for the shifted batch."""
+    """Dot plot of the largest PSI values for the shifted batch.
+
+    The axis is logarithmic because a deliberate shift produces values far
+    above the bands; on a linear axis the warning and alert lines would
+    vanish. Values below the left edge are drawn at the edge.
+    """
     reporting.apply_figure_style()
     settings = config["monitoring"]
+    left_edge = 0.001
     top = table.head(how_many).iloc[::-1]
-    status_colours = {STABLE: COLOURS["axis"], WARNING: COLOURS["warning"], ALERT: COLOURS["alert"]}
+    status_colours = {STABLE: COLOURS["muted"], WARNING: COLOURS["warning"], ALERT: COLOURS["alert"]}
 
     figure, axis = plt.subplots(figsize=(reporting.COLUMN_WIDTH_IN, 3.2))
-    axis.barh(
+    axis.scatter(
+        np.maximum(top["psi"], left_edge),
         top["column"],
-        top["psi"],
+        s=26,
         color=[status_colours[status] for status in top["status"]],
-        height=0.6,
+        zorder=3,
     )
-    for name, value in (("warning", settings["psi_warning"]), ("alert", settings["psi_alert"])):
-        axis.axvline(value, color=COLOURS["muted"], linewidth=0.8, linestyle=":")
-        axis.text(value, 1.01, name, color=COLOURS["muted"], fontsize=6.5, ha="center",
-                  transform=axis.get_xaxis_transform())
+    axis.set_xscale("log")
+    axis.set_xlim(left_edge, max(10.0, top["psi"].max() * 3))
+    axis.axvline(settings["psi_warning"], color=COLOURS["muted"], linewidth=0.8, linestyle=":")
+    axis.axvline(settings["psi_alert"], color=COLOURS["muted"], linewidth=0.8, linestyle=":")
+    axis.text(settings["psi_warning"], 1.01, "warning ", color=COLOURS["muted"], fontsize=6.5,
+              ha="right", transform=axis.get_xaxis_transform())
+    axis.text(settings["psi_alert"], 1.01, " alert", color=COLOURS["muted"], fontsize=6.5,
+              ha="left", transform=axis.get_xaxis_transform())
     for position, row in enumerate(top.itertuples()):
         if row.status != STABLE:
-            axis.text(row.psi, position, f" {row.status}", va="center", fontsize=6.5)
-    axis.set_xlabel("Population stability index against training data")
+            axis.annotate(f"{row.status} ({row.psi:.2f})", (row.psi, position),
+                          textcoords="offset points", xytext=(-6, 0), ha="right", va="center",
+                          fontsize=6.5)
+    axis.set_xlabel("Population stability index against training data (log scale)")
     axis.set_title("Drift in the deliberately shifted batch", loc="left", pad=12)
     axis.grid(axis="y", visible=False)
     axis.tick_params(axis="y", labelsize=6.5)
-    axis.margins(x=0.18)
     figure.tight_layout()
     reporting.save_figure(figure, path)

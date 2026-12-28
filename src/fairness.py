@@ -238,31 +238,37 @@ def plot_fnr_by_group(tables_by_variant, model_key, path):
     """False negative rate of each judged group, for every variant.
 
     `tables_by_variant` is {variant name: long audit table}. One row per
-    group; one marker per variant, so "before" (baseline) and "after"
-    (the two mitigations) can be compared directly.
+    group and one marker per variant, so "before" (baseline) and "after"
+    (the two mitigations) can be compared directly. Only attributes with at
+    least two judged groups are drawn, because a gap needs two groups.
     """
     reporting.apply_figure_style()
     baseline = tables_by_variant[BASELINE]
-    rows = baseline[baseline["judged"] & baseline["false_negative_rate"].notna()]
+    judged = baseline[baseline["judged"] & baseline["false_negative_rate"].notna()]
+    groups_per_attribute = judged.groupby("attribute")["group"].transform("count")
+    rows = judged[groups_per_attribute >= 2]
     labels = [f"{row.attribute}: {row.group}" for row in rows.itertuples()]
     positions = np.arange(len(labels))[::-1]
 
-    figure, axis = plt.subplots(figsize=(reporting.PAGE_WIDTH_IN, 0.24 * len(labels) + 1.0))
-    for variant, table in tables_by_variant.items():
+    figure, axis = plt.subplots(figsize=(reporting.PAGE_WIDTH_IN, 0.26 * len(labels) + 1.0))
+    # A small vertical offset per variant keeps equal values from hiding each other.
+    offsets = np.linspace(0.2, -0.2, len(tables_by_variant))
+    for offset, (variant, table) in zip(offsets, tables_by_variant.items()):
         lookup = table.set_index(["attribute", "group"])["false_negative_rate"]
         values = [lookup.get((row.attribute, row.group), np.nan) for row in rows.itertuples()]
         axis.scatter(
             values,
-            positions,
+            positions + offset,
             marker=VARIANT_MARKERS[variant],
-            s=22,
+            s=18,
             color=VARIANT_COLOURS[variant],
             edgecolors="white",
-            linewidths=0.6,
+            linewidths=0.5,
             label=VARIANT_LABELS[variant],
             zorder=3,
         )
     axis.set_yticks(positions, labels)
+    axis.grid(axis="y", visible=False)
     axis.set_xlim(0, max(0.6, axis.get_xlim()[1]))
     axis.set_xlabel("False negative rate (share of the group's dropouts not flagged)")
     axis.set_title(f"Missed at-risk students by group, Model {model_key} (test split)", loc="left")
@@ -272,34 +278,47 @@ def plot_fnr_by_group(tables_by_variant, model_key, path):
 
 
 def plot_tradeoff(tradeoff, target, path):
-    """Performance against fairness: recall vs. worst FNR gap, per variant."""
+    """Performance against fairness: recall vs. worst FNR gap, per variant.
+
+    Colour shows the model and marker shape shows the variant; a filled
+    marker is the deployed variant, a hollow one was compared but not deployed.
+    """
+    from matplotlib.lines import Line2D
+
     reporting.apply_figure_style()
-    figure, axis = plt.subplots(figsize=(reporting.COLUMN_WIDTH_IN, 3.2))
+    figure, axis = plt.subplots(figsize=(reporting.COLUMN_WIDTH_IN, 3.4))
     axis.axvline(target, color=COLOURS["muted"], linewidth=0.8, linestyle=":")
-    axis.text(target, 1.0, " gap target", color=COLOURS["muted"], fontsize=7, va="top",
+    axis.text(target, 1.0, " gap target", color=COLOURS["muted"], fontsize=6.5, va="top",
               transform=axis.get_xaxis_transform())
 
     for row in tradeoff.itertuples():
+        deployed = row.deployed == "yes"
         axis.scatter(
             row.worst_fnr_gap,
             row.recall,
             marker=VARIANT_MARKERS[row.variant],
-            s=30,
-            color=COLOURS[row.model],
-            edgecolors="white",
-            linewidths=0.6,
+            s=34,
+            facecolors=COLOURS[row.model] if deployed else "white",
+            edgecolors=COLOURS[row.model],
+            linewidths=1.2,
             zorder=3,
         )
-        axis.annotate(
-            f"{row.model}: {VARIANT_LABELS[row.variant]}",
-            (row.worst_fnr_gap, row.recall),
-            textcoords="offset points",
-            xytext=(5, 3),
-            fontsize=6.5,
-        )
+
+    def key(marker, colour, filled, label):
+        return Line2D([], [], linestyle="none", marker=marker, markersize=5,
+                      markeredgecolor=colour, markeredgewidth=1.2,
+                      markerfacecolor=colour if filled else "white", label=label)
+
+    handles = [key("o", COLOURS[model], True, f"Model {model}") for model in ("A", "B")]
+    handles += [key(VARIANT_MARKERS[name], COLOURS["muted"], True, VARIANT_LABELS[name])
+                for name in VARIANT_MARKERS]
+    handles.append(key("o", COLOURS["muted"], False, "Hollow: not deployed"))
+    axis.legend(handles=handles, loc="lower left", fontsize=6.5)
+
     axis.set_xlabel("Worst false negative rate gap across attributes")
     axis.set_ylabel("Recall (share of dropouts flagged)")
     axis.set_title("Performance against fairness (test split)", loc="left")
-    axis.margins(x=0.25, y=0.2)
+    axis.set_xlim(0, max(0.5, tradeoff["worst_fnr_gap"].max() + 0.05))
+    axis.set_ylim(0.4, 1.0)
     figure.tight_layout()
     reporting.save_figure(figure, path)

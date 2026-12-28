@@ -1,0 +1,16 @@
+column,importance,label,method
+Tuition fees up to date,0.8380931304701645,Tuition fees paid up to date,mean absolute SHAP contribution
+Course,0.6247746922401469,Course,mean absolute SHAP contribution
+Application mode,0.4665295536222292,How the student applied,mean absolute SHAP contribution
+Admission grade,0.24907715230413066,Admission grade (0-200),mean absolute SHAP contribution
+Mother's occupation,0.19685209252119268,Mother's occupation,mean absolute SHAP contribution
+Father's occupation,0.1878789940690319,Father's occupation,mean absolute SHAP contribution
+Unemployment rate,0.18010182316099632,National unemployment rate in the entry year (%),mean absolute SHAP contribution
+Mother's qualification,0.16536195078611327,Mother's education level,mean absolute SHAP contribution
+Father's qualification,0.13750487594205402,Father's education level,mean absolute SHAP contribution
+Daytime/evening attendance,0.12409568367038572,Daytime or evening classes,mean absolute SHAP contribution
+Previous qualification,0.0669229213202417,Previous qualification,mean absolute SHAP contribution
+GDP,0.051460414397092424,National GDP growth in the entry year,mean absolute SHAP contribution
+Previous qualification (grade),0.0362251686445951,Grade of previous qualification (0-200),mean absolute SHAP contribution
+Application order,0.01847407475807668,Rank of this course among the student's choices (0 = first),mean absolute SHAP contribution
+Inflation rate,0.0042221345813588055,National inflation rate in the entry year (%),mean absolute SHAP contribution

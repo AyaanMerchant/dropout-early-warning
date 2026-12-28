@@ -1,0 +1,16 @@
+model,feature_set,columns,candidate,validation_roc_auc,validation_pr_auc,chosen
+A,baseline,24,majority_baseline,0.5,0.39118457300275483,no
+A,baseline,24,logistic_regression,0.8383707220699765,0.8205854761501703,yes
+A,baseline,24,random_forest,0.8405216366069722,0.8128525459520184,no
+A,no_sensitive_columns,15,majority_baseline,0.5,0.39118457300275483,no
+A,no_sensitive_columns,15,logistic_regression,0.8211952711745587,0.8054086876857043,yes
+A,no_sensitive_columns,15,random_forest,0.8274408896819834,0.8015052362947392,no
+B,baseline,30,majority_baseline,0.5,0.39118457300275483,no
+B,baseline,30,logistic_regression,0.927179593397489,0.924246080099926,yes
+B,baseline,30,random_forest,0.9195318972659485,0.9152830896450723,no
+B,no_sensitive_columns,21,majority_baseline,0.5,0.39118457300275483,no
+B,no_sensitive_columns,21,logistic_regression,0.9289481231279076,0.9234045724923755,yes
+B,no_sensitive_columns,21,random_forest,0.9137801924670192,0.9014042417804163,no
+A,without_fee_columns,22,majority_baseline,0.5,0.39118457300275483,no
+A,without_fee_columns,22,logistic_regression,0.7876011726467402,0.7097641571218644,yes
+A,without_fee_columns,22,random_forest,0.7905487221974379,0.7042206063140783,no

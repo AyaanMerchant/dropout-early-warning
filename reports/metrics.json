@@ -1,0 +1,1315 @@
+{
+  "data": {
+    "dropout_share": 0.39146005509641874,
+    "feature_columns_in_dataset": 36,
+    "rows_excluded_enrolled": 794,
+    "rows_in_raw_file": 4424,
+    "rows_used": 3630,
+    "split_sizes": {
+      "test": 726,
+      "train": 2178,
+      "validation": 726
+    }
+  },
+  "explanations": {
+    "A": {
+      "cohort_size": 726,
+      "method": "mean absolute SHAP contribution",
+      "students_with_sensitive_top_reason": 0,
+      "top_five_columns": [
+        "Tuition fees paid up to date",
+        "Course",
+        "How the student applied",
+        "Admission grade (0-200)",
+        "Mother's occupation"
+      ]
+    },
+    "B": {
+      "cohort_size": 726,
+      "method": "mean absolute SHAP contribution",
+      "students_with_sensitive_top_reason": 520,
+      "top_five_columns": [
+        "Semester 1: course units passed",
+        "Semester 1: course units enrolled in",
+        "Tuition fees paid up to date",
+        "Course",
+        "Semester 1: course units credited"
+      ]
+    }
+  },
+  "fairness": {
+    "A": {
+      "choice_reason": "No deployable variant meets the 0.1 FNR gap target on validation. 'no_sensitive_columns' has the smallest worst gap (0.256); the missed target is recorded as a residual risk.",
+      "chosen_variant": "no_sensitive_columns",
+      "deployed_test_attributes_above_target": [
+        "Age band",
+        "Debtor"
+      ],
+      "deployed_test_attributes_not_judged": [
+        "International",
+        "Educational special needs",
+        "Nacionality"
+      ],
+      "deployed_test_target_met": false,
+      "fnr_gap_target": 0.1,
+      "optimizer_attribute": "Scholarship holder",
+      "test": {
+        "baseline": {
+          "accuracy": 0.7424242424242424,
+          "brier": 0.14719680988419592,
+          "confusion_matrix": {
+            "false_negative": 55,
+            "false_positive": 132,
+            "true_negative": 310,
+            "true_positive": 229
+          },
+          "f1": 0.7100775193798451,
+          "gaps": {
+            "Age band": {
+              "fnr_gap": 0.17452380952380953,
+              "groups_judged": 4,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.46355224554276686
+            },
+            "Debtor": {
+              "fnr_gap": 0.21281623575201558,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.41048761609907125
+            },
+            "Displaced": {
+              "fnr_gap": 0.045599151643690355,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.1634523362911809
+            },
+            "Educational special needs": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Gender": {
+              "fnr_gap": 0.2350953895071542,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.38416122622764687
+            },
+            "International": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Marital Status": {
+              "fnr_gap": 0.0008368200836819939,
+              "groups_judged": 2,
+              "groups_too_small": 2,
+              "selection_rate_gap": 0.15542977359246646
+            },
+            "Nacionality": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 10,
+              "selection_rate_gap": null
+            },
+            "Scholarship holder": {
+              "fnr_gap": 0.44084161982994663,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.5406213205325605
+            }
+          },
+          "pr_auc": 0.818190782936334,
+          "precision": 0.6343490304709142,
+          "recall": 0.8063380281690141,
+          "roc_auc": 0.8557931298196417,
+          "rows": 726,
+          "threshold": 0.2977,
+          "worst_fnr_gap": 0.44084161982994663,
+          "worst_fnr_gap_attribute": "Scholarship holder",
+          "worst_selection_rate_gap": 0.5406213205325605,
+          "worst_selection_rate_gap_attribute": "Scholarship holder"
+        },
+        "no_sensitive_columns": {
+          "accuracy": 0.7107438016528925,
+          "brier": 0.1577566109899704,
+          "confusion_matrix": {
+            "false_negative": 49,
+            "false_positive": 161,
+            "true_negative": 281,
+            "true_positive": 235
+          },
+          "f1": 0.6911764705882353,
+          "gaps": {
+            "Age band": {
+              "fnr_gap": 0.12988095238095237,
+              "groups_judged": 4,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.447190250507786
+            },
+            "Debtor": {
+              "fnr_gap": 0.12607728662774537,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.3001160990712074
+            },
+            "Displaced": {
+              "fnr_gap": 0.03984244811392215,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.18090082916708133
+            },
+            "Educational special needs": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Gender": {
+              "fnr_gap": 0.06399046104928457,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.18359352824297476
+            },
+            "International": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Marital Status": {
+              "fnr_gap": 0.008487746563060367,
+              "groups_judged": 2,
+              "groups_too_small": 2,
+              "selection_rate_gap": 0.2087257062712884
+            },
+            "Nacionality": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 10,
+              "selection_rate_gap": null
+            },
+            "Scholarship holder": {
+              "fnr_gap": 0.01397895950425132,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.283609576427256
+            }
+          },
+          "pr_auc": 0.7958250382652867,
+          "precision": 0.5934343434343434,
+          "recall": 0.8274647887323944,
+          "roc_auc": 0.8324517239181697,
+          "rows": 726,
+          "threshold": 0.2582,
+          "worst_fnr_gap": 0.12988095238095237,
+          "worst_fnr_gap_attribute": "Age band",
+          "worst_selection_rate_gap": 0.447190250507786,
+          "worst_selection_rate_gap_attribute": "Age band"
+        },
+        "threshold_optimizer": {
+          "accuracy": 0.7768595041322314,
+          "confusion_matrix": {
+            "false_negative": 108,
+            "false_positive": 54,
+            "true_negative": 388,
+            "true_positive": 176
+          },
+          "f1": 0.6848249027237353,
+          "gaps": {
+            "Age band": {
+              "fnr_gap": 0.22078501338090992,
+              "groups_judged": 4,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.3629429022793952
+            },
+            "Debtor": {
+              "fnr_gap": 0.45593550180706144,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.6132739938080496
+            },
+            "Displaced": {
+              "fnr_gap": 0.07493814068575472,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.1265723932533515
+            },
+            "Educational special needs": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Gender": {
+              "fnr_gap": 0.17329093799682033,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.2893637727586067
+            },
+            "International": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Marital Status": {
+              "fnr_gap": 0.0504482964734011,
+              "groups_judged": 2,
+              "groups_too_small": 2,
+              "selection_rate_gap": 0.11966539771588863
+            },
+            "Nacionality": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 10,
+              "selection_rate_gap": null
+            },
+            "Scholarship holder": {
+              "fnr_gap": 0.010952586828073207,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.1897774959997585
+            }
+          },
+          "precision": 0.7652173913043478,
+          "recall": 0.6197183098591549,
+          "rows": 726,
+          "worst_fnr_gap": 0.45593550180706144,
+          "worst_fnr_gap_attribute": "Debtor",
+          "worst_selection_rate_gap": 0.6132739938080496,
+          "worst_selection_rate_gap_attribute": "Debtor"
+        }
+      },
+      "validation": {
+        "baseline": {
+          "accuracy": 0.7300275482093664,
+          "brier": 0.1499130977473775,
+          "confusion_matrix": {
+            "false_negative": 56,
+            "false_positive": 140,
+            "true_negative": 302,
+            "true_positive": 228
+          },
+          "f1": 0.6993865030674846,
+          "gaps": {
+            "Age band": {
+              "fnr_gap": 0.22105263157894736,
+              "groups_judged": 4,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.44454685099846386
+            },
+            "Debtor": {
+              "fnr_gap": 0.2445414847161572,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.4720887788709643
+            },
+            "Displaced": {
+              "fnr_gap": 0.059118186777761234,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.11773752563226247
+            },
+            "Educational special needs": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Gender": {
+              "fnr_gap": 0.1717998313742995,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.3782163742690059
+            },
+            "International": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Marital Status": {
+              "fnr_gap": 0.04800531914893616,
+              "groups_judged": 2,
+              "groups_too_small": 4,
+              "selection_rate_gap": 0.15591212330342763
+            },
+            "Nacionality": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 7,
+              "selection_rate_gap": null
+            },
+            "Scholarship holder": {
+              "fnr_gap": 0.40046643344994165,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.5040903540903541
+            }
+          },
+          "pr_auc": 0.8205854761501703,
+          "precision": 0.6195652173913043,
+          "recall": 0.8028169014084507,
+          "roc_auc": 0.8383707220699765,
+          "rows": 726,
+          "threshold": 0.2977,
+          "worst_fnr_gap": 0.40046643344994165,
+          "worst_fnr_gap_attribute": "Scholarship holder",
+          "worst_selection_rate_gap": 0.5040903540903541,
+          "worst_selection_rate_gap_attribute": "Scholarship holder"
+        },
+        "no_sensitive_columns": {
+          "accuracy": 0.6804407713498623,
+          "brier": 0.15482952406863779,
+          "confusion_matrix": {
+            "false_negative": 56,
+            "false_positive": 176,
+            "true_negative": 266,
+            "true_positive": 228
+          },
+          "f1": 0.6627906976744186,
+          "gaps": {
+            "Age band": {
+              "fnr_gap": 0.25645933014354066,
+              "groups_judged": 4,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.47713864306784654
+            },
+            "Debtor": {
+              "fnr_gap": 0.2219928543072648,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.3560385155971385
+            },
+            "Displaced": {
+              "fnr_gap": 0.11545900907603032,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.2007860560492139
+            },
+            "Educational special needs": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Gender": {
+              "fnr_gap": 0.059118186777761234,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.19902534113060427
+            },
+            "International": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Marital Status": {
+              "fnr_gap": 0.07925531914893616,
+              "groups_judged": 2,
+              "groups_too_small": 4,
+              "selection_rate_gap": 0.2482746721877157
+            },
+            "Nacionality": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 7,
+              "selection_rate_gap": null
+            },
+            "Scholarship holder": {
+              "fnr_gap": 0.16391804097951024,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.23021978021978023
+            }
+          },
+          "pr_auc": 0.8054086876857043,
+          "precision": 0.5643564356435643,
+          "recall": 0.8028169014084507,
+          "roc_auc": 0.8211952711745587,
+          "rows": 726,
+          "threshold": 0.2582,
+          "worst_fnr_gap": 0.25645933014354066,
+          "worst_fnr_gap_attribute": "Age band",
+          "worst_selection_rate_gap": 0.47713864306784654,
+          "worst_selection_rate_gap_attribute": "Age band"
+        },
+        "threshold_optimizer": {
+          "accuracy": 0.7644628099173554,
+          "confusion_matrix": {
+            "false_negative": 111,
+            "false_positive": 60,
+            "true_negative": 382,
+            "true_positive": 173
+          },
+          "f1": 0.6692456479690523,
+          "gaps": {
+            "Age band": {
+              "fnr_gap": 0.3208133971291866,
+              "groups_judged": 4,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.4643910661609777
+            },
+            "Debtor": {
+              "fnr_gap": 0.46216752679634776,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.6179068157502778
+            },
+            "Displaced": {
+              "fnr_gap": 0.09705896939939496,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.14747095010252903
+            },
+            "Educational special needs": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Gender": {
+              "fnr_gap": 0.25199623071963495,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.32636452241715397
+            },
+            "International": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Marital Status": {
+              "fnr_gap": 0.04348404255319149,
+              "groups_judged": 2,
+              "groups_too_small": 4,
+              "selection_rate_gap": 0.19565217391304346
+            },
+            "Nacionality": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 7,
+              "selection_rate_gap": null
+            },
+            "Scholarship holder": {
+              "fnr_gap": 0.0004997501249375258,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.10170940170940171
+            }
+          },
+          "precision": 0.7424892703862661,
+          "recall": 0.6091549295774648,
+          "rows": 726,
+          "worst_fnr_gap": 0.46216752679634776,
+          "worst_fnr_gap_attribute": "Debtor",
+          "worst_selection_rate_gap": 0.6179068157502778,
+          "worst_selection_rate_gap_attribute": "Debtor"
+        }
+      }
+    },
+    "B": {
+      "choice_reason": "No deployable variant meets the 0.1 FNR gap target on validation. 'baseline' has the smallest worst gap (0.306); the missed target is recorded as a residual risk.",
+      "chosen_variant": "baseline",
+      "deployed_test_attributes_above_target": [
+        "Gender",
+        "Age band",
+        "Scholarship holder",
+        "Debtor",
+        "Displaced",
+        "Marital Status"
+      ],
+      "deployed_test_attributes_not_judged": [
+        "International",
+        "Educational special needs",
+        "Nacionality"
+      ],
+      "deployed_test_target_met": false,
+      "fnr_gap_target": 0.1,
+      "optimizer_attribute": "Scholarship holder",
+      "test": {
+        "baseline": {
+          "accuracy": 0.8939393939393939,
+          "brier": 0.08028236237636815,
+          "confusion_matrix": {
+            "false_negative": 52,
+            "false_positive": 25,
+            "true_negative": 417,
+            "true_positive": 232
+          },
+          "f1": 0.8576709796672828,
+          "gaps": {
+            "Age band": {
+              "fnr_gap": 0.24201127819548873,
+              "groups_judged": 4,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.46533513879485444
+            },
+            "Debtor": {
+              "fnr_gap": 0.21879343897692521,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.5714783281733746
+            },
+            "Displaced": {
+              "fnr_gap": 0.12159773771650759,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.16973042499598046
+            },
+            "Educational special needs": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Gender": {
+              "fnr_gap": 0.10015898251192368,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.24768663071246094
+            },
+            "International": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Marital Status": {
+              "fnr_gap": 0.11512253436939629,
+              "groups_judged": 2,
+              "groups_too_small": 2,
+              "selection_rate_gap": 0.20151272290122219
+            },
+            "Nacionality": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 10,
+              "selection_rate_gap": null
+            },
+            "Scholarship holder": {
+              "fnr_gap": 0.2478743334774463,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.35639887691332306
+            }
+          },
+          "pr_auc": 0.9390828741937676,
+          "precision": 0.9027237354085603,
+          "recall": 0.8169014084507042,
+          "roc_auc": 0.9489038302211459,
+          "rows": 726,
+          "threshold": 0.5374,
+          "worst_fnr_gap": 0.2478743334774463,
+          "worst_fnr_gap_attribute": "Scholarship holder",
+          "worst_selection_rate_gap": 0.5714783281733746,
+          "worst_selection_rate_gap_attribute": "Debtor"
+        },
+        "no_sensitive_columns": {
+          "accuracy": 0.8815426997245179,
+          "brier": 0.08416832705467676,
+          "confusion_matrix": {
+            "false_negative": 51,
+            "false_positive": 35,
+            "true_negative": 407,
+            "true_positive": 233
+          },
+          "f1": 0.8442028985507246,
+          "gaps": {
+            "Age band": {
+              "fnr_gap": 0.21011904761904765,
+              "groups_judged": 4,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.47494922139471907
+            },
+            "Debtor": {
+              "fnr_gap": 0.09577425632471505,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.4280185758513932
+            },
+            "Displaced": {
+              "fnr_gap": 0.11346765641569459,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.1864898593555006
+            },
+            "Educational special needs": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Gender": {
+              "fnr_gap": 0.022257551669316367,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.1940716110457808
+            },
+            "International": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Marital Status": {
+              "fnr_gap": 0.041243275552899,
+              "groups_judged": 2,
+              "groups_too_small": 2,
+              "selection_rate_gap": 0.20211380484872765
+            },
+            "Nacionality": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 10,
+              "selection_rate_gap": null
+            },
+            "Scholarship holder": {
+              "fnr_gap": 0.08805303357832539,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.3109017902967727
+            }
+          },
+          "pr_auc": 0.9349805046624534,
+          "precision": 0.8694029850746269,
+          "recall": 0.8204225352112676,
+          "roc_auc": 0.9460359441718181,
+          "rows": 726,
+          "threshold": 0.4621,
+          "worst_fnr_gap": 0.21011904761904765,
+          "worst_fnr_gap_attribute": "Age band",
+          "worst_selection_rate_gap": 0.47494922139471907,
+          "worst_selection_rate_gap_attribute": "Age band"
+        },
+        "threshold_optimizer": {
+          "accuracy": 0.8278236914600551,
+          "confusion_matrix": {
+            "false_negative": 41,
+            "false_positive": 84,
+            "true_negative": 358,
+            "true_positive": 243
+          },
+          "f1": 0.7954173486088381,
+          "gaps": {
+            "Age band": {
+              "fnr_gap": 0.20582706766917294,
+              "groups_judged": 4,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.35879034078086214
+            },
+            "Debtor": {
+              "fnr_gap": 0.16833472338059496,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.4912151702786377
+            },
+            "Displaced": {
+              "fnr_gap": 0.08953188910771095,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.10457611416933993
+            },
+            "Educational special needs": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Gender": {
+              "fnr_gap": 0.04749602543720191,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.21748509792790238
+            },
+            "International": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Marital Status": {
+              "fnr_gap": 0.10185295875672445,
+              "groups_judged": 2,
+              "groups_too_small": 2,
+              "selection_rate_gap": 0.11205169304748541
+            },
+            "Nacionality": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 10,
+              "selection_rate_gap": null
+            },
+            "Scholarship holder": {
+              "fnr_gap": 0.07767689868857183,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.011502581287926805
+            }
+          },
+          "precision": 0.7431192660550459,
+          "recall": 0.8556338028169014,
+          "rows": 726,
+          "worst_fnr_gap": 0.20582706766917294,
+          "worst_fnr_gap_attribute": "Age band",
+          "worst_selection_rate_gap": 0.4912151702786377,
+          "worst_selection_rate_gap_attribute": "Debtor"
+        }
+      },
+      "validation": {
+        "baseline": {
+          "accuracy": 0.9008264462809917,
+          "brier": 0.08716002124404353,
+          "confusion_matrix": {
+            "false_negative": 56,
+            "false_positive": 16,
+            "true_negative": 426,
+            "true_positive": 228
+          },
+          "f1": 0.8636363636363635,
+          "gaps": {
+            "Age band": {
+              "fnr_gap": 0.23421052631578948,
+              "groups_judged": 4,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.46371681415929206
+            },
+            "Debtor": {
+              "fnr_gap": 0.2219928543072648,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.4944513205647276
+            },
+            "Displaced": {
+              "fnr_gap": 0.12954421465059762,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.14935064935064934
+            },
+            "Educational special needs": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Gender": {
+              "fnr_gap": 0.1577146257997322,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.27275828460038987
+            },
+            "International": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Marital Status": {
+              "fnr_gap": 0.08776595744680851,
+              "groups_judged": 2,
+              "groups_too_small": 4,
+              "selection_rate_gap": 0.22803082585691287
+            },
+            "Nacionality": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 7,
+              "selection_rate_gap": null
+            },
+            "Scholarship holder": {
+              "fnr_gap": 0.3058470764617691,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.32130647130647133
+            }
+          },
+          "pr_auc": 0.924246080099926,
+          "precision": 0.9344262295081968,
+          "recall": 0.8028169014084507,
+          "roc_auc": 0.927179593397489,
+          "rows": 726,
+          "threshold": 0.5374,
+          "worst_fnr_gap": 0.3058470764617691,
+          "worst_fnr_gap_attribute": "Scholarship holder",
+          "worst_selection_rate_gap": 0.4944513205647276,
+          "worst_selection_rate_gap_attribute": "Debtor"
+        },
+        "no_sensitive_columns": {
+          "accuracy": 0.8801652892561983,
+          "brier": 0.088960739805282,
+          "confusion_matrix": {
+            "false_negative": 56,
+            "false_positive": 31,
+            "true_negative": 411,
+            "true_positive": 228
+          },
+          "f1": 0.839779005524862,
+          "gaps": {
+            "Age band": {
+              "fnr_gap": 0.2251196172248804,
+              "groups_judged": 4,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.457606405394016
+            },
+            "Debtor": {
+              "fnr_gap": 0.2219928543072648,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.4867104407476557
+            },
+            "Displaced": {
+              "fnr_gap": 0.12954421465059762,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.15293916609706082
+            },
+            "Educational special needs": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Gender": {
+              "fnr_gap": 0.12954421465059762,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.25755360623781676
+            },
+            "International": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Marital Status": {
+              "fnr_gap": 0.12327127659574469,
+              "groups_judged": 2,
+              "groups_too_small": 4,
+              "selection_rate_gap": 0.24488152749022313
+            },
+            "Nacionality": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 7,
+              "selection_rate_gap": null
+            },
+            "Scholarship holder": {
+              "fnr_gap": 0.3058470764617691,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.31184371184371185
+            }
+          },
+          "pr_auc": 0.9234045724923755,
+          "precision": 0.8803088803088803,
+          "recall": 0.8028169014084507,
+          "roc_auc": 0.9289481231279076,
+          "rows": 726,
+          "threshold": 0.4621,
+          "worst_fnr_gap": 0.3058470764617691,
+          "worst_fnr_gap_attribute": "Scholarship holder",
+          "worst_selection_rate_gap": 0.4867104407476557,
+          "worst_selection_rate_gap_attribute": "Debtor"
+        },
+        "threshold_optimizer": {
+          "accuracy": 0.8305785123966942,
+          "confusion_matrix": {
+            "false_negative": 48,
+            "false_positive": 75,
+            "true_negative": 367,
+            "true_positive": 236
+          },
+          "f1": 0.7932773109243697,
+          "gaps": {
+            "Age band": {
+              "fnr_gap": 0.17057416267942582,
+              "groups_judged": 4,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.36236831015592075
+            },
+            "Debtor": {
+              "fnr_gap": 0.1870583564906709,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.48322809372967757
+            },
+            "Displaced": {
+              "fnr_gap": 0.08689183157268263,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.1074846206425154
+            },
+            "Educational special needs": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Gender": {
+              "fnr_gap": 0.11506224272181718,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.2732456140350877
+            },
+            "International": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 1,
+              "selection_rate_gap": null
+            },
+            "Marital Status": {
+              "fnr_gap": 0.05372340425531916,
+              "groups_judged": 2,
+              "groups_too_small": 4,
+              "selection_rate_gap": 0.16724177593742812
+            },
+            "Nacionality": {
+              "fnr_gap": null,
+              "groups_judged": 1,
+              "groups_too_small": 7,
+              "selection_rate_gap": null
+            },
+            "Scholarship holder": {
+              "fnr_gap": 0.005330667999333655,
+              "groups_judged": 2,
+              "groups_too_small": 0,
+              "selection_rate_gap": 0.04352869352869354
+            }
+          },
+          "precision": 0.7588424437299035,
+          "recall": 0.8309859154929577,
+          "rows": 726,
+          "worst_fnr_gap": 0.1870583564906709,
+          "worst_fnr_gap_attribute": "Debtor",
+          "worst_selection_rate_gap": 0.48322809372967757,
+          "worst_selection_rate_gap_attribute": "Debtor"
+        }
+      }
+    }
+  },
+  "fee_timing_check": {
+    "columns_removed": [
+      "Tuition fees up to date",
+      "Debtor"
+    ],
+    "roc_auc_drop_without_fees_test": 0.06373876744630669,
+    "roc_auc_drop_without_fees_validation": 0.050769549423236304,
+    "with_fee_columns": {
+      "feature_count": 24,
+      "test": {
+        "pr_auc": 0.818190782936334,
+        "precision": 0.6343490304709142,
+        "recall": 0.8063380281690141,
+        "roc_auc": 0.8557931298196417
+      },
+      "validation": {
+        "pr_auc": 0.8205854761501703,
+        "precision": 0.6195652173913043,
+        "recall": 0.8028169014084507,
+        "roc_auc": 0.8383707220699765
+      }
+    },
+    "without_fee_columns": {
+      "feature_count": 22,
+      "test": {
+        "pr_auc": 0.6843525749939818,
+        "precision": 0.5641646489104116,
+        "recall": 0.8204225352112676,
+        "roc_auc": 0.792054362373335
+      },
+      "validation": {
+        "pr_auc": 0.7097641571218644,
+        "precision": 0.5547445255474452,
+        "recall": 0.8028169014084507,
+        "roc_auc": 0.7876011726467402
+      }
+    }
+  },
+  "models": {
+    "A": {
+      "algorithm": "logistic_regression",
+      "algorithm_selection_reason": "Logistic regression kept: the random forest's validation ROC-AUC gain (+0.0062) does not exceed the 0.01 margin, so the simpler model wins.",
+      "calibration": {
+        "calibrated": true,
+        "limit": 0.05,
+        "validation_calibration_error_after": 0.039679536902589845,
+        "validation_calibration_error_before": 0.07441145926588064
+      },
+      "candidates_validation": {
+        "logistic_regression": {
+          "accuracy_at_0.5": 0.7699724517906336,
+          "pr_auc": 0.8054086876857043,
+          "roc_auc": 0.8211952711745587
+        },
+        "majority_baseline": {
+          "accuracy_at_0.5": 0.6088154269972452,
+          "pr_auc": 0.39118457300275483,
+          "roc_auc": 0.5
+        },
+        "random_forest": {
+          "accuracy_at_0.5": 0.7658402203856749,
+          "pr_auc": 0.8015052362947392,
+          "roc_auc": 0.8274408896819834
+        }
+      },
+      "deployed_variant": "no_sensitive_columns",
+      "features_allowed": 24,
+      "features_used": 15,
+      "test": {
+        "accuracy": 0.7107438016528925,
+        "brier": 0.1577566109899704,
+        "calibration_error": 0.03974027881107764,
+        "confidence_intervals": {
+          "accuracy": [
+            0.6790289256198347,
+            0.7424242424242424
+          ],
+          "brier": [
+            0.14172814785953225,
+            0.1725893513153013
+          ],
+          "f1": [
+            0.6505931275177752,
+            0.7306645048174876
+          ],
+          "pr_auc": [
+            0.75402330834449,
+            0.8355498093425412
+          ],
+          "precision": [
+            0.5492498732729376,
+            0.6405124376421081
+          ],
+          "recall": [
+            0.7836823588540793,
+            0.8735662431941924
+          ],
+          "roc_auc": [
+            0.8020386421015756,
+            0.8630183889415266
+          ]
+        },
+        "confusion_matrix": {
+          "false_negative": 49,
+          "false_positive": 161,
+          "true_negative": 281,
+          "true_positive": 235
+        },
+        "f1": 0.6911764705882353,
+        "majority_baseline_accuracy": 0.6088154269972452,
+        "pr_auc": 0.7958250382652867,
+        "precision": 0.5934343434343434,
+        "recall": 0.8274647887323944,
+        "review_queue_size": 478,
+        "roc_auc": 0.8324517239181697,
+        "rows": 726,
+        "threshold": 0.2582,
+        "tier_counts": {
+          "High": 396,
+          "Low": 142,
+          "Medium": 188
+        },
+        "uncertain_count": 134,
+        "worst_fnr_gap": 0.12988095238095237,
+        "worst_fnr_gap_attribute": "Age band",
+        "worst_selection_rate_gap": 0.447190250507786,
+        "worst_selection_rate_gap_attribute": "Age band"
+      },
+      "thresholds": {
+        "high": 0.2582,
+        "medium": 0.146
+      },
+      "validation": {
+        "accuracy": 0.6804407713498623,
+        "brier": 0.15482952406863779,
+        "confusion_matrix": {
+          "false_negative": 56,
+          "false_positive": 176,
+          "true_negative": 266,
+          "true_positive": 228
+        },
+        "f1": 0.6627906976744186,
+        "pr_auc": 0.8054086876857043,
+        "precision": 0.5643564356435643,
+        "recall": 0.8028169014084507,
+        "roc_auc": 0.8211952711745587,
+        "rows": 726,
+        "threshold": 0.2582,
+        "worst_fnr_gap": 0.25645933014354066,
+        "worst_fnr_gap_attribute": "Age band",
+        "worst_selection_rate_gap": 0.47713864306784654,
+        "worst_selection_rate_gap_attribute": "Age band"
+      }
+    },
+    "B": {
+      "algorithm": "logistic_regression",
+      "algorithm_selection_reason": "Logistic regression kept: the random forest's validation ROC-AUC gain (-0.0076) does not exceed the 0.01 margin, so the simpler model wins.",
+      "calibration": {
+        "calibrated": true,
+        "limit": 0.05,
+        "validation_calibration_error_after": 0.0323795350977414,
+        "validation_calibration_error_before": 0.06126108951635384
+      },
+      "candidates_validation": {
+        "logistic_regression": {
+          "accuracy_at_0.5": 0.8746556473829201,
+          "pr_auc": 0.924246080099926,
+          "roc_auc": 0.927179593397489
+        },
+        "majority_baseline": {
+          "accuracy_at_0.5": 0.6088154269972452,
+          "pr_auc": 0.39118457300275483,
+          "roc_auc": 0.5
+        },
+        "random_forest": {
+          "accuracy_at_0.5": 0.8677685950413223,
+          "pr_auc": 0.9152830896450723,
+          "roc_auc": 0.9195318972659485
+        }
+      },
+      "deployed_variant": "baseline",
+      "features_allowed": 30,
+      "features_used": 30,
+      "test": {
+        "accuracy": 0.8939393939393939,
+        "brier": 0.08028236237636815,
+        "calibration_error": 0.031766695783399065,
+        "confidence_intervals": {
+          "accuracy": [
+            0.8705234159779615,
+            0.9146005509641874
+          ],
+          "brier": [
+            0.0674416316536227,
+            0.0928445837552454
+          ],
+          "f1": [
+            0.8267111380500085,
+            0.8881551346419992
+          ],
+          "pr_auc": [
+            0.9198711717584915,
+            0.9580014806270492
+          ],
+          "precision": [
+            0.8666603053435115,
+            0.9372450313807531
+          ],
+          "recall": [
+            0.7711246858253901,
+            0.8603889601270074
+          ],
+          "roc_auc": [
+            0.9332816374954429,
+            0.964865459753651
+          ]
+        },
+        "confusion_matrix": {
+          "false_negative": 52,
+          "false_positive": 25,
+          "true_negative": 417,
+          "true_positive": 232
+        },
+        "f1": 0.8576709796672828,
+        "majority_baseline_accuracy": 0.6088154269972452,
+        "pr_auc": 0.9390828741937676,
+        "precision": 0.9027237354085603,
+        "recall": 0.8169014084507042,
+        "review_queue_size": 267,
+        "roc_auc": 0.9489038302211459,
+        "rows": 726,
+        "threshold": 0.5374,
+        "tier_counts": {
+          "High": 257,
+          "Low": 197,
+          "Medium": 272
+        },
+        "uncertain_count": 29,
+        "worst_fnr_gap": 0.2478743334774463,
+        "worst_fnr_gap_attribute": "Scholarship holder",
+        "worst_selection_rate_gap": 0.5714783281733746,
+        "worst_selection_rate_gap_attribute": "Debtor"
+      },
+      "thresholds": {
+        "high": 0.5374,
+        "medium": 0.0747
+      },
+      "validation": {
+        "accuracy": 0.9008264462809917,
+        "brier": 0.08716002124404353,
+        "confusion_matrix": {
+          "false_negative": 56,
+          "false_positive": 16,
+          "true_negative": 426,
+          "true_positive": 228
+        },
+        "f1": 0.8636363636363635,
+        "pr_auc": 0.924246080099926,
+        "precision": 0.9344262295081968,
+        "recall": 0.8028169014084507,
+        "roc_auc": 0.927179593397489,
+        "rows": 726,
+        "threshold": 0.5374,
+        "worst_fnr_gap": 0.3058470764617691,
+        "worst_fnr_gap_attribute": "Scholarship holder",
+        "worst_selection_rate_gap": 0.4944513205647276,
+        "worst_selection_rate_gap_attribute": "Debtor"
+      }
+    }
+  },
+  "monitoring": {
+    "held_out_batch": {
+      "alert_columns": [],
+      "alerts": 0,
+      "columns_monitored": 30,
+      "max_psi": 0.03206331281570893,
+      "warning_columns": [],
+      "warnings": 0
+    },
+    "shifted_batch": {
+      "alert_columns": [
+        "Age at enrollment",
+        "Unemployment rate",
+        "Tuition fees up to date"
+      ],
+      "alerts": 3,
+      "columns_monitored": 30,
+      "max_psi": 5.578066787501705,
+      "warning_columns": [],
+      "warnings": 0
+    }
+  },
+  "run": {
+    "git_commit": "02fcce9775dd628c5a26ba5145c101e3c9775988",
+    "model_version": "1.0.0",
+    "package_versions": {
+      "PyYAML": "6.0.5",
+      "fairlearn": "0.16.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "scikit-learn": "1.10.0",
+      "shap": "0.54.1",
+      "streamlit": "1.69.0",
+      "ucimlrepo": "0.0.7"
+    },
+    "python_version": "3.12.8",
+    "seed": 42,
+    "timestamp_utc": "2026-12-28T12:06:24+00:00"
+  },
+  "sanity_checks": {
+    "leakage_alarm_roc_auc": 0.98,
+    "model_b_beats_model_a_on_validation_roc_auc": true,
+    "no_test_roc_auc_above_leakage_alarm": true,
+    "trained_models_beat_majority_baseline_on_validation": true,
+    "validation_minus_test_roc_auc": {
+      "A": -0.011256452743610978,
+      "B": -0.021724236823656873
+    }
+  }
+}
